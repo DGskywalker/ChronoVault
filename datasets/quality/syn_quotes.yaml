@@ -1,0 +1,10 @@
+# Quality rules for SYNTHETIC quotes (datasets/synthetic.py)
+kind: quotes
+rules:
+  crossed_quote: {action: quarantine}
+  locked_quote: {action: accept_flagged}
+  non_positive: {action: quarantine}
+  stale_quote: {max_age: 60s, action: accept_flagged}
+  non_monotonic: {tolerance: 1s, action: accept_flagged}
+  future_ts: {max_ahead: 1d, action: quarantine}
+  price_jump: {enabled: false}

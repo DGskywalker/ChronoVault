@@ -1,0 +1,11 @@
+# Quality rules for SYNTHETIC trades (datasets/synthetic.py)
+kind: trades
+quote_table: syn_quotes
+rules:
+  non_positive: {action: quarantine}
+  trade_outside_nbbo: {bps: 50, action: accept_flagged}
+  price_jump: {window: 64, z: 12, action: accept_flagged}
+  stale_quote: {max_age: 60s, action: accept_flagged}
+  non_monotonic: {tolerance: 1s, action: accept_flagged}
+  future_ts: {max_ahead: 1d, action: quarantine}
+  burst_duplicate: {window: 1ms, action: quarantine}

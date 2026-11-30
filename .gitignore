@@ -16,6 +16,6 @@ coverage.xml
 node_modules/
 dashboard/.next/
 dashboard/out/
-datasets/
+dependency-reduced-pom.xml
 *.log
 .DS_Store
