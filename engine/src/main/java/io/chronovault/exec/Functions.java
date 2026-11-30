@@ -312,13 +312,31 @@ public final class Functions {
             }
           };
         }
-        return new NumFn(a, x -> {
-          double best = x[0];
-          for (double v : x) {
-            best = g ? Math.max(best, v) : Math.min(best, v);
+        // NULL arguments are skipped (PostgreSQL/DuckDB semantics); NULL only if all are NULL
+        return new Ev(DType.DOUBLE) {
+          @Override
+          public Vec eval(Batch b) {
+            Vec[] vs = new Vec[a.length];
+            for (int k = 0; k < a.length; k++) {
+              vs[k] = snapshot(a[k].eval(b), b.size);
+            }
+            Vec o = out(b.size);
+            for (int i = 0; i < b.size; i++) {
+              double best = Double.NaN;
+              for (Vec v : vs) {
+                if (v.isNull(i)) {
+                  continue;
+                }
+                double x = v.num(i);
+                if (Double.isNaN(best) || (g ? x > best : x < best)) {
+                  best = x;
+                }
+              }
+              o.d[i] = best;
+            }
+            return o;
           }
-          return best;
-        });
+        };
       }
       case "coalesce", "ifnull":
         return new Coalesce(a, common(java.util.Arrays.stream(a).map(e -> e.type).toList()));
