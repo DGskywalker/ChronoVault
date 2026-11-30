@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 360" role="img" aria-label="ChronoVault: bitemporal, integrity-verified tick database">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#14213d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1640" height="360" rx="24" fill="url(#bg)"/>
+  <!-- two time axes -->
+  <g stroke="#334155" stroke-width="2">
+    <line x1="1000" y1="300" x2="1580" y2="300"/>
+    <line x1="1000" y1="300" x2="1000" y2="60"/>
+  </g>
+  <text x="1580" y="330" fill="#64748b" font-family="ui-monospace,Menlo,monospace" font-size="18" text-anchor="end">valid time →</text>
+  <text x="985" y="60" fill="#64748b" font-family="ui-monospace,Menlo,monospace" font-size="18" text-anchor="end" transform="rotate(-90 985 60)">knowledge time →</text>
+  <!-- row versions as horizontal bars (illustrative, not data) -->
+  <g>
+    <rect x="1060" y="250" width="160" height="14" rx="3" fill="#2563eb"/>
+    <rect x="1060" y="200" width="160" height="14" rx="3" fill="#60a5fa"/>
+    <rect x="1250" y="250" width="120" height="14" rx="3" fill="#2563eb"/>
+    <rect x="1400" y="250" width="140" height="14" rx="3" fill="#2563eb" opacity="0.35"/>
+    <rect x="1400" y="150" width="140" height="14" rx="3" fill="#f59e0b"/>
+    <rect x="1250" y="110" width="120" height="14" rx="3" fill="#60a5fa"/>
+  </g>
+  <line x1="1000" y1="180" x2="1580" y2="180" stroke="#f8fafc" stroke-dasharray="6 6" stroke-width="1.5" opacity="0.6"/>
+  <text x="1590" y="176" fill="#cbd5e1" font-family="ui-monospace,Menlo,monospace" font-size="16" text-anchor="end">AS OF KNOWLEDGE</text>
+  <!-- merkle glyph -->
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M820 110 L770 190 M820 110 L870 190 M770 190 L745 260 M770 190 L795 260 M870 190 L845 260 M870 190 L895 260"/>
+  </g>
+  <g fill="#22c55e"><circle cx="820" cy="110" r="10"/></g>
+  <g fill="#94a3b8"><circle cx="770" cy="190" r="8"/><circle cx="870" cy="190" r="8"/>
+    <circle cx="745" cy="260" r="7"/><circle cx="795" cy="260" r="7"/><circle cx="845" cy="260" r="7"/><circle cx="895" cy="260" r="7"/></g>
+  <text x="80" y="160" fill="#f8fafc" font-family="Inter,Helvetica,Arial,sans-serif" font-size="84" font-weight="700" letter-spacing="-2">ChronoVault</text>
+  <text x="84" y="214" fill="#94a3b8" font-family="Inter,Helvetica,Arial,sans-serif" font-size="30">Bitemporal, integrity-verified tick database</text>
+  <text x="84" y="262" fill="#64748b" font-family="ui-monospace,Menlo,monospace" font-size="20">Java 21 · FFM · Vector API · C++20 · BLAKE3 Merkle proofs</text>
+</svg>
