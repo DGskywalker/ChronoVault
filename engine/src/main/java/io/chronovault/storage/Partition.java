@@ -34,6 +34,7 @@ public final class Partition implements AutoCloseable {
   public PartitionMeta meta;
   private final AtomicInteger refs = new AtomicInteger(1);
   private volatile boolean retired;
+  public final java.util.List<String> openWarnings = new java.util.ArrayList<>();
 
   private Partition(Path tableDir, Schema schema, String name, int version, boolean create) {
     this.name = name;
@@ -77,6 +78,12 @@ public final class Partition implements AutoCloseable {
     p.rows = rows;
     for (int c = 0; c < schema.size(); c++) {
       ColumnType t = schema.get(c).type();
+      long expect = (long) rows * (t == ColumnType.VARCHAR ? 8 : t.width);
+      if (p.cols[c].size() < expect) {
+        p.openWarnings.add(
+            "column " + schema.get(c).name() + " truncated: file has " + p.cols[c].size()
+                + " bytes, expected " + expect);
+      }
       if (t == ColumnType.VARCHAR) {
         p.cols[c].setSize((long) rows * 8);
         p.vbytes[c].setSize(rows == 0 ? 0 : p.varEnd(c, rows - 1));
