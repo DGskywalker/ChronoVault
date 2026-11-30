@@ -264,7 +264,8 @@ public final class Parser {
       expect("cold");
       String t = ident();
       String part = accept("partition") ? identOrString() : null;
-      return new ExportCold(t, part);
+      boolean evict = accept("evict");
+      return new ExportCold(t, part, evict);
     }
     if (accept("describe")) {
       return new Describe(ident());

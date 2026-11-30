@@ -22,6 +22,7 @@ public final class PartitionMeta {
   public String root;
   public boolean cold;
   public String coldKey;
+  public boolean evicted;
 
   public Map<String, Object> toJson() {
     Map<String, Object> m = new LinkedHashMap<>();
@@ -36,6 +37,7 @@ public final class PartitionMeta {
     m.put("merkle_root", root);
     m.put("cold", cold);
     m.put("cold_key", coldKey);
+    m.put("evicted", evicted);
     return m;
   }
 
@@ -52,6 +54,7 @@ public final class PartitionMeta {
     p.root = (String) m.get("merkle_root");
     p.cold = Boolean.TRUE.equals(m.get("cold"));
     p.coldKey = (String) m.get("cold_key");
+    p.evicted = Boolean.TRUE.equals(m.get("evicted"));
     return p;
   }
 

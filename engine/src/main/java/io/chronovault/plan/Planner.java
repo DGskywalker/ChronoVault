@@ -417,7 +417,7 @@ public final class Planner {
     }
     int[] lcolArr = lcl.stream().mapToInt(Integer::intValue).toArray();
     plan.rules.add("projection pushdown: " + lt.name + " reads " + lcolArr.length + "/" + (lt.schema.size()) + " columns");
-    TableReader lr = lt.reader();
+    TableReader lr = lt.reader(lo, hi == Long.MAX_VALUE ? hi : hi + 1);
     plan.readers.add(lr);
     Op op = new ScanOp(lr, la, lcolArr, mode, k, k2, lo, hi, symCol, symCodes, ctx);
     if (!leftResidual.isEmpty()) {

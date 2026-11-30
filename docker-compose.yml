@@ -1,0 +1,44 @@
+# Local stack: MinIO (S3-compatible cold tier) and the ChronoVault server.
+# Credentials come from .env (see .env.example); nothing secret is committed.
+# Note: unauthenticated pulls of the MinIO image were refused when this was written
+# (docker.io/minio/minio and quay.io/minio/minio). Run `docker login` first, or use
+# scripts/minio_local.sh with the native binary on the same ports.
+services:
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${AWS_ACCESS_KEY_ID:-chronovault}
+      MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:-chronovault-dev-secret}
+    ports:
+      - "9100:9000"
+      - "9101:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  chronovault:
+    build: .
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      CHRONOVAULT_DATA_DIR: /data/db
+      CHRONOVAULT_S3_ENDPOINT: http://minio:9000
+      CHRONOVAULT_S3_BUCKET: ${CHRONOVAULT_S3_BUCKET:-chronovault-cold}
+      CHRONOVAULT_S3_REGION: ${CHRONOVAULT_S3_REGION:-us-east-1}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-chronovault}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-chronovault-dev-secret}
+    ports:
+      - "9000:9000"
+      - "9009:9009"
+    volumes:
+      - cv-data:/data
+
+volumes:
+  minio-data:
+  cv-data:

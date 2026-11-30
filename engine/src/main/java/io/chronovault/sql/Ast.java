@@ -131,7 +131,7 @@ public final class Ast {
 
   public record Seal(String table, Integer days) implements Stmt {}
 
-  public record ExportCold(String table, String partition) implements Stmt {}
+  public record ExportCold(String table, String partition, boolean evict) implements Stmt {}
 
   public record Describe(String table) implements Stmt {}
 }

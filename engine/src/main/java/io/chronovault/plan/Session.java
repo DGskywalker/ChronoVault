@@ -257,7 +257,7 @@ public final class Session {
       }
       case ShowSnapshots s -> r.json = Integrity.of(db).listSnapshots();
       case Seal s -> r.json = Integrity.of(db).seal(s.table(), s.days());
-      case ExportCold ec -> r.json = io.chronovault.cold.ColdTier.of(db).export(ec.table(), ec.partition());
+      case ExportCold ec -> r.json = io.chronovault.cold.ColdTier.of(db).export(ec.table(), ec.partition(), ec.evict());
       case Describe d -> {
         Table t = db.table(d.table());
         List<Object> cols = new ArrayList<>();

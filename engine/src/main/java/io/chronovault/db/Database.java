@@ -82,6 +82,7 @@ public final class Database implements AutoCloseable {
       throw new UncheckedIOException(e);
     }
     ensureSystemTables();
+    io.chronovault.cold.ColdTier.of(this).install();
   }
 
   public static Database open(Path dir) {
@@ -132,6 +133,9 @@ public final class Database implements AutoCloseable {
     }
     Table t = Table.create(dir, n, new Schema(cols), cfg, clock);
     tables.put(n, t);
+    if (extensions.containsKey("cold")) {
+      io.chronovault.cold.ColdTier.of(this).install();
+    }
     if (!isSystem(n)) {
       Map<String, Object> f = new LinkedHashMap<>();
       f.put("table", n);

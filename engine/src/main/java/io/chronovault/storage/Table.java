@@ -53,6 +53,13 @@ public final class Table implements AutoCloseable {
   /** When true, O3 sorts use the native radix sort (benchmarks flip this). */
   public static volatile boolean nativeSort = true;
 
+  /** Restores an evicted partition from the cold tier (installed by {@code ColdTier}). */
+  public interface Hydrator {
+    void hydrate(Table t, String partition);
+  }
+
+  public volatile Hydrator hydrator;
+
   record Ref(String part, int row) {}
 
   public record CommitResult(
@@ -237,6 +244,7 @@ public final class Table implements AutoCloseable {
       return new CommitResult(txn, lastKf, 0, 0, 0, null, List.of());
     }
     validate(raw, kind);
+    ensureHotForWrite(raw);
     long kf = clock.next();
     long t = txn + 1;
     long seq0 = nextSeq;
@@ -343,7 +351,12 @@ public final class Table implements AutoCloseable {
         } else {
           Ref r = current.get(keys[i]);
           if (r != null) {
-            parts.get(r.part).setKnownTo(r.row, kf);
+            Partition tp = parts.get(r.part);
+            tp.setKnownTo(r.row, kf);
+            if (tp.meta.cold) {
+              tp.meta.cold = false; // cold copy no longer matches this partition
+              tp.meta.coldKey = null;
+            }
           }
         }
       }
@@ -431,8 +444,9 @@ public final class Table implements AutoCloseable {
           np.meta.sealKf = p.meta.sealKf;
           np.meta.sealRows = p.meta.sealRows;
           np.meta.root = p.meta.root;
-          np.meta.cold = p.meta.cold;
-          np.meta.coldKey = p.meta.coldKey;
+          // a merged partition differs from any cold copy; it must be exported again
+          np.meta.cold = false;
+          np.meta.coldKey = null;
           try {
             Path mk = p.dir.resolve("_merkle.bin");
             if (Files.exists(mk)) {
@@ -607,6 +621,12 @@ public final class Table implements AutoCloseable {
   }
 
   public TableReader reader() {
+    return reader(Long.MIN_VALUE, Long.MAX_VALUE);
+  }
+
+  /** Reader that first restores evicted partitions overlapping [lo, hi). */
+  public TableReader reader(long lo, long hi) {
+    ensureHot(lo, hi);
     synchronized (pubLock) {
       TableSnapshot s = published;
       for (TableSnapshot.PartRef r : s.parts()) {
@@ -662,6 +682,115 @@ public final class Table implements AutoCloseable {
     p.meta.cold = true;
     p.meta.coldKey = key;
     publish(txn, List.of());
+  }
+
+  /** Restores evicted partitions whose time range overlaps [lo, hi). */
+  public void ensureHot(long lo, long hi) {
+    for (Partition p : partitionsUnsafe()) {
+      if (p.meta.evicted && p.meta.maxTs >= lo && p.meta.minTs < hi) {
+        Hydrator h = hydrator;
+        if (h == null) {
+          throw new IllegalStateException("partition " + p.name + " is evicted and no cold tier is configured");
+        }
+        h.hydrate(this, p.name);
+      }
+    }
+  }
+
+  private void ensureHotForWrite(ColumnBatch raw) {
+    long[] ts = raw.longs(schema.validTs());
+    java.util.Set<Long> days = new java.util.HashSet<>();
+    for (int i = 0; i < raw.size; i++) {
+      days.add(Math.floorDiv(ts[i], Ts.NS_PER_DAY));
+    }
+    for (long d : days) {
+      Partition p = parts.get(Ts.dayName(d * Ts.NS_PER_DAY));
+      if (p != null && p.meta.evicted) {
+        ensureHot(d * Ts.NS_PER_DAY, (d + 1) * Ts.NS_PER_DAY);
+      }
+    }
+  }
+
+  /**
+   * Replaces a sealed partition that has a cold copy with an empty placeholder, freeing local
+   * disk. Only tables without key columns may evict: keyed tables need every version on hand to
+   * maintain the known_to index.
+   */
+  public synchronized void evict(String pn) {
+    Partition p = parts.get(pn);
+    if (p == null) {
+      throw new IllegalArgumentException("no partition " + pn);
+    }
+    if (!p.meta.sealed || !p.meta.cold) {
+      throw new IllegalStateException("partition " + pn + " must be sealed and exported before eviction");
+    }
+    if (keyCols.length > 0) {
+      throw new IllegalStateException("table " + name + " has key columns; only append-only tables can evict");
+    }
+    if (p.meta.evicted) {
+      return;
+    }
+    Partition np = Partition.create(dir, schema, pn, p.version + 1);
+    np.meta = p.meta.copy();
+    np.meta.evicted = true;
+    np.meta.rows = 0;
+    copyMerkle(p, np);
+    np.flush();
+    parts.put(pn, np);
+    publish(txn, List.of(p));
+  }
+
+  /**
+   * Installs rows restored from the cold tier as a new hot version of an evicted partition. The
+   * {@code verify} check runs before publication; a failing check discards the restored rows.
+   */
+  public synchronized void installHydrated(
+      String pn, ColumnBatch b, long[] kt, java.util.function.Predicate<Partition> verify) {
+    Partition p = parts.get(pn);
+    if (p == null || !p.meta.evicted) {
+      return;
+    }
+    for (int c = 0; c < schema.size(); c++) {
+      if (symbols[c] != null && b.cols[c] instanceof String[] s) {
+        int[] ids = new int[s.length];
+        for (int i = 0; i < b.size; i++) {
+          ids[i] = s[i] == null ? Nulls.SYMBOL : symbols[c].idOf(s[i]);
+        }
+        b.cols[c] = ids;
+      }
+    }
+    int[] order = new int[b.size];
+    for (int i = 0; i < order.length; i++) {
+      order[i] = i;
+    }
+    Partition np = Partition.create(dir, schema, pn, p.version + 1);
+    np.append(b, order, 0, b.size, kt);
+    np.meta.sealed = p.meta.sealed;
+    np.meta.sealKf = p.meta.sealKf;
+    np.meta.sealRows = p.meta.sealRows;
+    np.meta.root = p.meta.root;
+    np.meta.cold = true;
+    np.meta.coldKey = p.meta.coldKey;
+    copyMerkle(p, np);
+    np.flush();
+    if (!verify.test(np)) {
+      np.close();
+      Partition.deleteDir(np.dir);
+      throw new IllegalStateException("cold copy of " + name + "/" + pn + " failed Merkle verification");
+    }
+    parts.put(pn, np);
+    publish(txn, List.of(p));
+  }
+
+  private static void copyMerkle(Partition from, Partition to) {
+    try {
+      Path mk = from.dir.resolve("_merkle.bin");
+      if (Files.exists(mk)) {
+        Files.copy(mk, to.dir.resolve("_merkle.bin"), StandardCopyOption.REPLACE_EXISTING);
+      }
+    } catch (IOException ex) {
+      throw new UncheckedIOException(ex);
+    }
   }
 
   // ------------------------------------------------------------------ WAL payload codec

@@ -99,6 +99,9 @@ public final class Partition implements AutoCloseable {
     }
     p.knownTo.setSize((long) rows * 8);
     p.meta.rows = rows;
+    if (p.meta.evicted) {
+      return p; // data lives in the cold tier; keep the stats recorded at eviction
+    }
     // recompute stats from committed rows (meta may be ahead after a crash)
     p.meta.minTs = rows == 0 ? Long.MAX_VALUE : p.ts(0);
     p.meta.maxTs = rows == 0 ? Long.MIN_VALUE : p.ts(rows - 1);

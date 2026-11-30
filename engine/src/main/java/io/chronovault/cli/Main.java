@@ -66,8 +66,8 @@ public final class Main {
     Path dir = dataDir(a);
     switch (cmd) {
       case "server" -> {
-        int http = Integer.parseInt(opt(a, "--http", env("HTTP_PORT", "9000")));
-        int ilp = Integer.parseInt(opt(a, "--ilp", env("ILP_PORT", "9009")));
+        int http = Integer.parseInt(opt(a, "--http", env("CHRONOVAULT_HTTP_PORT", "9000")));
+        int ilp = Integer.parseInt(opt(a, "--ilp", env("CHRONOVAULT_ILP_PORT", "9009")));
         Database db = Database.open(dir);
         HttpApi api = new HttpApi(db, http, Metrics.GLOBAL);
         IlpServer ing = new IlpServer(db, ilp, Metrics.GLOBAL, 50_000);

@@ -14,5 +14,6 @@
 | 10 | Joins (ASOF merge + keyed, TOLERANCE, WINDOW JOIN) and finance functions | done | `SqlTest` (merge vs keyed results identical) | |
 | 11 | Planner rules, EXPLAIN, ASM-compiled JIT filters, timeout/cancel | done | `SqlTest` (EXPLAIN shows pruning/symbol_index/JIT/constant folding; JIT == interpreted) | |
 | 12 | Network + CLI (TCP line protocol, HTTP /query JSON+Arrow, /write, /metrics, /health; `bin/chronovault`) | done | `NetTest` (2,500 lines over TCP, Arrow IPC round-trip, Prometheus counters); manual smoke of the shaded jar with `nc` + `curl` | |
+| 13 | Cold tier (hand-written Parquet + Thrift compact, S3 SigV4 client, export/evict/transparent restore with Merkle re-verification) | done | `ColdTierTest` (Parquet round-trip, AWS SigV4 reference signature, evict→query restores only touched day, tampered cold object rejected, restore after restart, keyed tables refuse eviction); S3 integration test passed against a real MinIO 2025-10-15 on :9100; DuckDB 1.x and pyarrow read exported files with correct types | MinIO container image could not be pulled unauthenticated: use `scripts/minio_local.sh`. Dockerfile for the `chronovault` compose service pending (milestone 19) |
 
-Test status after milestone 12: 30 engine tests, 0 failures (`mvn test -pl engine`).
+Test status after milestone 13: 36 engine tests, 0 failures, 1 skipped (MinIO integration; runs when `CHRONOVAULT_S3_IT_ENDPOINT` is set).
