@@ -11,10 +11,16 @@ import requests
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def free_port() -> int:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+def free_ports(n: int) -> list[int]:
+    """Distinct free ports: every socket stays open until all are chosen, so the OS cannot hand one out twice."""
+    socks = [socket.socket() for _ in range(n)]
+    try:
+        for s in socks:
+            s.bind(("", 0))
+        return [s.getsockname()[1] for s in socks]
+    finally:
+        for s in socks:
+            s.close()
 
 
 @pytest.fixture(scope="session")
@@ -22,7 +28,7 @@ def server():
     jar = ROOT / "engine" / "target" / "chronovault.jar"
     if not jar.exists():
         pytest.skip("build the engine first: mvn -pl engine package")
-    http, ilp = free_port(), free_port()
+    http, ilp = free_ports(2)
     data = tempfile.mkdtemp(prefix="cv-py-")
     env = dict(os.environ)
     for k in ("CHRONOVAULT_S3_ENDPOINT", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"):

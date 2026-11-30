@@ -16,10 +16,20 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def free_ports(n: int = 2) -> list[int]:
+    """n distinct free ports; all sockets stay open until every port is chosen, so none repeats."""
+    socks = [socket.socket() for _ in range(n)]
+    try:
+        for s in socks:
+            s.bind(("", 0))
+        return [s.getsockname()[1] for s in socks]
+    finally:
+        for s in socks:
+            s.close()
+
+
 def free_port() -> int:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+    return free_ports(1)[0]
 
 
 @contextmanager
@@ -28,23 +38,36 @@ def running_server(data_dir: str | None = None, keep: bool = False, jvm_opts: st
     if not jar.exists():
         raise SystemExit("build the engine first: make build")
     d = data_dir or tempfile.mkdtemp(prefix="cv-")
-    http, ilp = free_port(), free_port()
     env = dict(os.environ, CHRONOVAULT_JVM_OPTS=jvm_opts)
     for k in ("CHRONOVAULT_S3_ENDPOINT",):
         env.pop(k, None)
-    log = open(Path(d).parent / (Path(d).name + ".server.log"), "w")
-    p = subprocess.Popen([str(ROOT / "bin" / "chronovault"), "server", "--data", d, "--http", str(http), "--ilp", str(ilp)],
-                         stdout=log, stderr=subprocess.STDOUT, env=env)
-    url = f"http://127.0.0.1:{http}"
-    for _ in range(300):
-        try:
-            if requests.get(url + "/health", timeout=0.5).status_code == 200:
+    log_path = Path(d).parent / (Path(d).name + ".server.log")
+    for _attempt in range(3):  # a chosen port can still be taken by another process before the JVM binds it
+        http, ilp = free_ports(2)
+        log = open(log_path, "w")
+        p = subprocess.Popen([str(ROOT / "bin" / "chronovault"), "server", "--data", d, "--http", str(http), "--ilp", str(ilp)],
+                             stdout=log, stderr=subprocess.STDOUT, env=env)
+        url = f"http://127.0.0.1:{http}"
+        up = False
+        for _ in range(300):
+            if p.poll() is not None:
                 break
-        except requests.RequestException:
+            try:
+                if requests.get(url + "/health", timeout=0.5).status_code == 200:
+                    up = True
+                    break
+            except requests.RequestException:
+                pass
             time.sleep(0.1)
-    else:
+        if up:
+            break
         p.kill()
-        raise RuntimeError("server did not start")
+        p.wait(10)
+        log.close()
+        if "BindException" not in log_path.read_text():
+            raise RuntimeError(f"server did not start; see {log_path}")
+    else:
+        raise RuntimeError(f"server did not start after 3 attempts; see {log_path}")
     try:
         yield {"url": url, "ilp": ilp, "data": d, "pid": p.pid}
     finally:
