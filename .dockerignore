@@ -1,0 +1,9 @@
+.tools
+.venv
+data
+**/target
+native/build
+dashboard/node_modules
+dashboard/.next
+dashboard/out
+.git

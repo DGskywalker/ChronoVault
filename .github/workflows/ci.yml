@@ -1,0 +1,46 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "21", cache: maven}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - name: Native kernels
+        run: |
+          cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build native/build -j 4
+          native/build/native_selftest
+      - name: Python deps
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -q duckdb numpy pandas pyarrow requests blake3 pytest pytest-cov
+          .venv/bin/pip install -q -e clients/python
+      - name: Differential corpus is reproducible
+        run: |
+          .venv/bin/python tests/differential/gen_corpus.py
+          git diff --exit-code -- engine/src/test/resources/differential
+      - name: Engine tests + coverage gate (JaCoCo >= 80%)
+        run: mvn -B -pl engine -am verify
+      - name: Python tests + coverage gate (>= 85%)
+        run: .venv/bin/python -m pytest -q clients/python/tests datasets/tests --cov=clients/python/chronovault --cov-fail-under=85
+      - name: SYNTHETIC smoke pipeline
+        run: |
+          .venv/bin/python datasets/synthetic.py --profile tiny --out data/synthetic/tiny
+          .venv/bin/python datasets/quality_eval.py --data data/synthetic/tiny --out /tmp/quality_tiny.json
+          .venv/bin/python demos/reproducible_backtest.py --data data/synthetic/tiny
+
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20", cache: npm, cache-dependency-path: dashboard/package-lock.json}
+      - run: cd dashboard && npm ci && npm run build
