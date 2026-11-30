@@ -3,7 +3,7 @@
 target/
 build/
 native/build/
-data/
+/data/
 *.class
 .env
 __pycache__/

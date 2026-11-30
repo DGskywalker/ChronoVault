@@ -129,6 +129,12 @@ Not every optimisation wins on every workload; rows below 1.00x are reported as 
 {% endif %}
 {% endif %}
 
+## Dashboard
+
+`dashboard/` is a static Next.js 14 site with seven pages (overview, end to end, micro-benchmarks, data quality, bitemporal, correctness, methodology). `make dashboard` exports the result JSON into `dashboard/public/data` and builds it; the pages read only those files.
+
+<img src="docs/images/dashboard-tour.gif" width="720" alt="Dashboard tour">
+
 ## Quick start
 
 Requirements: JDK 21, Maven 3.9, CMake and a C++20 compiler, Python 3.11.

@@ -1,0 +1,12 @@
+{
+ "generated_at": "2026-11-30T18:34:09+00:00",
+ "files": [
+  "backtest_demo.json",
+  "e2e_small.json",
+  "jmh.json",
+  "machine.json",
+  "quality_eval_small.json",
+  "differential.json"
+ ],
+ "note": "Every number shown on the dashboard is read from these files, produced by real runs. Data is SYNTHETIC unless stated."
+}

@@ -1,0 +1,1566 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.AsofBench.asofJoinAgg",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "algorithm" : "merge"
+        },
+        "primaryMetric" : {
+            "score" : 48.47166109868941,
+            "scoreError" : 13.692716360025992,
+            "scoreConfidence" : [
+                34.77894473866342,
+                62.1643774587154
+            ],
+            "scorePercentiles" : {
+                "0.0" : 44.68827356521739,
+                "50.0" : 46.979744318181815,
+                "90.0" : 53.59316447368421,
+                "95.0" : 53.59316447368421,
+                "99.0" : 53.59316447368421,
+                "99.9" : 53.59316447368421,
+                "99.99" : 53.59316447368421,
+                "99.999" : 53.59316447368421,
+                "99.9999" : 53.59316447368421,
+                "100.0" : 53.59316447368421
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    46.979744318181815,
+                    46.573998136363635,
+                    53.59316447368421,
+                    50.523125,
+                    44.68827356521739
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.AsofBench.asofJoinAgg",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "algorithm" : "keyed"
+        },
+        "primaryMetric" : {
+            "score" : 55.681925779532165,
+            "scoreError" : 4.703770339235482,
+            "scoreConfidence" : [
+                50.97815544029668,
+                60.38569611876765
+            ],
+            "scorePercentiles" : {
+                "0.0" : 54.397548263157894,
+                "50.0" : 55.14048463157895,
+                "90.0" : 57.47063422222222,
+                "95.0" : 57.47063422222222,
+                "99.0" : 57.47063422222222,
+                "99.9" : 57.47063422222222,
+                "99.99" : 57.47063422222222,
+                "99.999" : 57.47063422222222,
+                "99.9999" : 57.47063422222222,
+                "100.0" : 57.47063422222222
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    55.14048463157895,
+                    54.397548263157894,
+                    56.34306483333334,
+                    57.47063422222222,
+                    55.05789694736842
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.blake3Java16k",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 35.4578851559369,
+            "scoreError" : 1.042931306270164,
+            "scoreConfidence" : [
+                34.41495384966674,
+                36.50081646220706
+            ],
+            "scorePercentiles" : {
+                "0.0" : 35.00977823408624,
+                "50.0" : 35.50246765551258,
+                "90.0" : 35.731833097495404,
+                "95.0" : 35.731833097495404,
+                "99.0" : 35.731833097495404,
+                "99.9" : 35.731833097495404,
+                "99.99" : 35.731833097495404,
+                "99.999" : 35.731833097495404,
+                "99.9999" : 35.731833097495404,
+                "100.0" : 35.731833097495404
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    35.50246765551258,
+                    35.582674193091734,
+                    35.731833097495404,
+                    35.00977823408624,
+                    35.46267259949853
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.blake3Java1M",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 2508.0408017594896,
+            "scoreError" : 647.7431578363608,
+            "scoreConfidence" : [
+                1860.2976439231288,
+                3155.7839595958503
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2254.7334464285714,
+                "50.0" : 2541.3125,
+                "90.0" : 2701.288299191375,
+                "95.0" : 2701.288299191375,
+                "99.0" : 2701.288299191375,
+                "99.9" : 2701.288299191375,
+                "99.99" : 2701.288299191375,
+                "99.999" : 2701.288299191375,
+                "99.9999" : 2701.288299191375,
+                "100.0" : 2701.288299191375
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    2254.7334464285714,
+                    2449.9764939467314,
+                    2701.288299191375,
+                    2541.3125,
+                    2592.8932692307694
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.blake3Native16k",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 21.19377177821063,
+            "scoreError" : 2.656555758779995,
+            "scoreConfidence" : [
+                18.537216019430634,
+                23.850327536990623
+            ],
+            "scorePercentiles" : {
+                "0.0" : 20.436355788484327,
+                "50.0" : 21.144940581409962,
+                "90.0" : 22.305063909942042,
+                "95.0" : 22.305063909942042,
+                "99.0" : 22.305063909942042,
+                "99.9" : 22.305063909942042,
+                "99.99" : 22.305063909942042,
+                "99.999" : 22.305063909942042,
+                "99.9999" : 22.305063909942042,
+                "100.0" : 22.305063909942042
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    22.305063909942042,
+                    20.889125733061597,
+                    20.436355788484327,
+                    21.193372878155227,
+                    21.144940581409962
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.blake3Native1M",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 1360.9307743402162,
+            "scoreError" : 87.67010585977037,
+            "scoreConfidence" : [
+                1273.260668480446,
+                1448.6008801999865
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1339.1848781456954,
+                "50.0" : 1359.3710420624152,
+                "90.0" : 1394.141216066482,
+                "95.0" : 1394.141216066482,
+                "99.0" : 1394.141216066482,
+                "99.9" : 1394.141216066482,
+                "99.99" : 1394.141216066482,
+                "99.999" : 1394.141216066482,
+                "99.9999" : 1394.141216066482,
+                "100.0" : 1394.141216066482
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    1394.141216066482,
+                    1370.914236092266,
+                    1341.042499334221,
+                    1339.1848781456954,
+                    1359.3710420624152
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.filterScalar",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 2.6426189964463296,
+            "scoreError" : 0.4657080860017315,
+            "scoreConfidence" : [
+                2.1769109104445983,
+                3.108327082448061
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.454466085565265,
+                "50.0" : 2.661957434752702,
+                "90.0" : 2.7903164782160683,
+                "95.0" : 2.7903164782160683,
+                "99.0" : 2.7903164782160683,
+                "99.9" : 2.7903164782160683,
+                "99.99" : 2.7903164782160683,
+                "99.999" : 2.7903164782160683,
+                "99.9999" : 2.7903164782160683,
+                "100.0" : 2.7903164782160683
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    2.661957434752702,
+                    2.6718288732824753,
+                    2.7903164782160683,
+                    2.6345261104151354,
+                    2.454466085565265
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.filterVector",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 3.4400443213450145,
+            "scoreError" : 0.5164498937574408,
+            "scoreConfidence" : [
+                2.923594427587574,
+                3.956494215102455
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.326748568991002,
+                "50.0" : 3.405869678238295,
+                "90.0" : 3.665441015439647,
+                "95.0" : 3.665441015439647,
+                "99.0" : 3.665441015439647,
+                "99.9" : 3.665441015439647,
+                "99.99" : 3.665441015439647,
+                "99.999" : 3.665441015439647,
+                "99.9999" : 3.665441015439647,
+                "100.0" : 3.665441015439647
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    3.355752558039769,
+                    3.326748568991002,
+                    3.4464097860163623,
+                    3.405869678238295,
+                    3.665441015439647
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.radixSortJava1M",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 11.86892316099742,
+            "scoreError" : 0.9385344463846003,
+            "scoreConfidence" : [
+                10.93038871461282,
+                12.807457607382021
+            ],
+            "scorePercentiles" : {
+                "0.0" : 11.474434659090909,
+                "50.0" : 11.91942794117647,
+                "90.0" : 12.09046234939759,
+                "95.0" : 12.09046234939759,
+                "99.0" : 12.09046234939759,
+                "99.9" : 12.09046234939759,
+                "99.99" : 12.09046234939759,
+                "99.999" : 12.09046234939759,
+                "99.9999" : 12.09046234939759,
+                "100.0" : 12.09046234939759
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    11.91942794117647,
+                    11.823192152941177,
+                    12.09046234939759,
+                    11.474434659090909,
+                    12.037098702380952
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.radixSortNative1M",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 9.117211424537672,
+            "scoreError" : 1.7396160015266109,
+            "scoreConfidence" : [
+                7.377595423011061,
+                10.856827426064283
+            ],
+            "scorePercentiles" : {
+                "0.0" : 8.757036591304347,
+                "50.0" : 8.963382380530973,
+                "90.0" : 9.906094774509803,
+                "95.0" : 9.906094774509803,
+                "99.0" : 9.906094774509803,
+                "99.9" : 9.906094774509803,
+                "99.99" : 9.906094774509803,
+                "99.999" : 9.906094774509803,
+                "99.9999" : 9.906094774509803,
+                "100.0" : 9.906094774509803
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    8.963382380530973,
+                    9.906094774509803,
+                    8.757036591304347,
+                    8.941765849557521,
+                    9.017777526785714
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.sumScalar",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 2.769191928729513,
+            "scoreError" : 0.3897008514709312,
+            "scoreConfidence" : [
+                2.379491077258582,
+                3.158892780200444
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.670946343012874,
+                "50.0" : 2.759897428526057,
+                "90.0" : 2.9152361273130842,
+                "95.0" : 2.9152361273130842,
+                "99.0" : 2.9152361273130842,
+                "99.9" : 2.9152361273130842,
+                "99.99" : 2.9152361273130842,
+                "99.999" : 2.9152361273130842,
+                "99.9999" : 2.9152361273130842,
+                "100.0" : 2.9152361273130842
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    2.759897428526057,
+                    2.6822631263800005,
+                    2.670946343012874,
+                    2.8176166184155473,
+                    2.9152361273130842
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.KernelBench.sumVector",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 2.9829601218316704,
+            "scoreError" : 0.5045551370093643,
+            "scoreConfidence" : [
+                2.478404984822306,
+                3.4875152588410345
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.759336691936067,
+                "50.0" : 3.057708124324537,
+                "90.0" : 3.0680892387090477,
+                "95.0" : 3.0680892387090477,
+                "99.0" : 3.0680892387090477,
+                "99.9" : 3.0680892387090477,
+                "99.99" : 3.0680892387090477,
+                "99.999" : 3.0680892387090477,
+                "99.9999" : 3.0680892387090477,
+                "100.0" : 3.0680892387090477
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    2.759336691936067,
+                    2.97122472591707,
+                    3.0680892387090477,
+                    3.0584418282716297,
+                    3.057708124324537
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.PlannerBench.jitFilter",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "feature" : "on"
+        },
+        "primaryMetric" : {
+            "score" : 74.88913611378206,
+            "scoreError" : 31.99462094079531,
+            "scoreConfidence" : [
+                42.89451517298674,
+                106.88375705457737
+            ],
+            "scorePercentiles" : {
+                "0.0" : 66.0494426875,
+                "50.0" : 77.11228207692308,
+                "90.0" : 85.06854858333334,
+                "95.0" : 85.06854858333334,
+                "99.0" : 85.06854858333334,
+                "99.9" : 85.06854858333334,
+                "99.99" : 85.06854858333334,
+                "99.999" : 85.06854858333334,
+                "99.9999" : 85.06854858333334,
+                "100.0" : 85.06854858333334
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    79.55368584615384,
+                    85.06854858333334,
+                    77.11228207692308,
+                    66.0494426875,
+                    66.661721375
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.PlannerBench.jitFilter",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "feature" : "off"
+        },
+        "primaryMetric" : {
+            "score" : 68.69024568166665,
+            "scoreError" : 7.857773288047404,
+            "scoreConfidence" : [
+                60.83247239361925,
+                76.54801896971405
+            ],
+            "scorePercentiles" : {
+                "0.0" : 66.28340625,
+                "50.0" : 68.76933886666667,
+                "90.0" : 71.4556722,
+                "95.0" : 71.4556722,
+                "99.0" : 71.4556722,
+                "99.9" : 71.4556722,
+                "99.99" : 71.4556722,
+                "99.999" : 71.4556722,
+                "99.9999" : 71.4556722,
+                "100.0" : 71.4556722
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    67.223541625,
+                    71.4556722,
+                    69.71926946666666,
+                    68.76933886666667,
+                    66.28340625
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.PlannerBench.symbolIndex",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "feature" : "on"
+        },
+        "primaryMetric" : {
+            "score" : 0.17642660020966158,
+            "scoreError" : 0.03379848196459506,
+            "scoreConfidence" : [
+                0.14262811824506652,
+                0.21022508217425664
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.168091813779331,
+                "50.0" : 0.1732443016943292,
+                "90.0" : 0.19111431000380372,
+                "95.0" : 0.19111431000380372,
+                "99.0" : 0.19111431000380372,
+                "99.9" : 0.19111431000380372,
+                "99.99" : 0.19111431000380372,
+                "99.999" : 0.19111431000380372,
+                "99.9999" : 0.19111431000380372,
+                "100.0" : 0.19111431000380372
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.168091813779331,
+                    0.19111431000380372,
+                    0.1732443016943292,
+                    0.17286427669404517,
+                    0.17681829887679887
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.PlannerBench.symbolIndex",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "feature" : "off"
+        },
+        "primaryMetric" : {
+            "score" : 5.650361707965834,
+            "scoreError" : 0.6055551445917274,
+            "scoreConfidence" : [
+                5.044806563374106,
+                6.2559168525575615
+            ],
+            "scorePercentiles" : {
+                "0.0" : 5.4322380594594595,
+                "50.0" : 5.631205788888889,
+                "90.0" : 5.866067251461988,
+                "95.0" : 5.866067251461988,
+                "99.0" : 5.866067251461988,
+                "99.9" : 5.866067251461988,
+                "99.99" : 5.866067251461988,
+                "99.999" : 5.866067251461988,
+                "99.9999" : 5.866067251461988,
+                "100.0" : 5.866067251461988
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    5.615228705555555,
+                    5.7070687344632764,
+                    5.866067251461988,
+                    5.631205788888889,
+                    5.4322380594594595
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.ScanBench.filterCount",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "rows" : "2000000",
+            "simd" : "true"
+        },
+        "primaryMetric" : {
+            "score" : 13.210408897422985,
+            "scoreError" : 1.4873382351663296,
+            "scoreConfidence" : [
+                11.723070662256655,
+                14.697747132589315
+            ],
+            "scorePercentiles" : {
+                "0.0" : 12.829755797468355,
+                "50.0" : 13.117039,
+                "90.0" : 13.721849108108108,
+                "95.0" : 13.721849108108108,
+                "99.0" : 13.721849108108108,
+                "99.9" : 13.721849108108108,
+                "99.99" : 13.721849108108108,
+                "99.999" : 13.721849108108108,
+                "99.9999" : 13.721849108108108,
+                "100.0" : 13.721849108108108
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    12.829755797468355,
+                    13.721849108108108,
+                    13.492442786666667,
+                    13.117039,
+                    12.890957794871795
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.ScanBench.filterCount",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "rows" : "2000000",
+            "simd" : "false"
+        },
+        "primaryMetric" : {
+            "score" : 14.753035825016095,
+            "scoreError" : 1.9989696918840905,
+            "scoreConfidence" : [
+                12.754066133132005,
+                16.752005516900187
+            ],
+            "scorePercentiles" : {
+                "0.0" : 14.346118549295774,
+                "50.0" : 14.591127420289855,
+                "90.0" : 15.621734615384616,
+                "95.0" : 15.621734615384616,
+                "99.0" : 15.621734615384616,
+                "99.9" : 15.621734615384616,
+                "99.99" : 15.621734615384616,
+                "99.999" : 15.621734615384616,
+                "99.9999" : 15.621734615384616,
+                "100.0" : 15.621734615384616
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    14.395046366197183,
+                    14.811152173913044,
+                    15.621734615384616,
+                    14.346118549295774,
+                    14.591127420289855
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.ScanBench.groupBySymbol",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "rows" : "2000000",
+            "simd" : "true"
+        },
+        "primaryMetric" : {
+            "score" : 19.722728475942684,
+            "scoreError" : 0.5933625383846174,
+            "scoreConfidence" : [
+                19.129365937558067,
+                20.316091014327302
+            ],
+            "scorePercentiles" : {
+                "0.0" : 19.544393423076922,
+                "50.0" : 19.71793054901961,
+                "90.0" : 19.919319450980392,
+                "95.0" : 19.919319450980392,
+                "99.0" : 19.919319450980392,
+                "99.9" : 19.919319450980392,
+                "99.99" : 19.919319450980392,
+                "99.999" : 19.919319450980392,
+                "99.9999" : 19.919319450980392,
+                "100.0" : 19.919319450980392
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    19.544393423076922,
+                    19.605511211538463,
+                    19.919319450980392,
+                    19.82648774509804,
+                    19.71793054901961
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.ScanBench.groupBySymbol",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "rows" : "2000000",
+            "simd" : "false"
+        },
+        "primaryMetric" : {
+            "score" : 19.412776839551338,
+            "scoreError" : 2.5714616263858514,
+            "scoreConfidence" : [
+                16.841315213165487,
+                21.98423846593719
+            ],
+            "scorePercentiles" : {
+                "0.0" : 18.787877314814814,
+                "50.0" : 19.314772792452832,
+                "90.0" : 20.48274744897959,
+                "95.0" : 20.48274744897959,
+                "99.0" : 20.48274744897959,
+                "99.9" : 20.48274744897959,
+                "99.99" : 20.48274744897959,
+                "99.999" : 20.48274744897959,
+                "99.9999" : 20.48274744897959,
+                "100.0" : 20.48274744897959
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    19.314772792452832,
+                    18.787877314814814,
+                    20.48274744897959,
+                    19.538125,
+                    18.940361641509433
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.ScanBench.ohlc1m",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "rows" : "2000000",
+            "simd" : "true"
+        },
+        "primaryMetric" : {
+            "score" : 61.353075524999994,
+            "scoreError" : 9.312123251471718,
+            "scoreConfidence" : [
+                52.040952273528276,
+                70.66519877647171
+            ],
+            "scorePercentiles" : {
+                "0.0" : 59.177774529411764,
+                "50.0" : 61.14013235294118,
+                "90.0" : 65.242627625,
+                "95.0" : 65.242627625,
+                "99.0" : 65.242627625,
+                "99.9" : 65.242627625,
+                "99.99" : 65.242627625,
+                "99.999" : 65.242627625,
+                "99.9999" : 65.242627625,
+                "100.0" : 65.242627625
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    61.68879164705882,
+                    59.51605147058824,
+                    65.242627625,
+                    61.14013235294118,
+                    59.177774529411764
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.ScanBench.ohlc1m",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "rows" : "2000000",
+            "simd" : "false"
+        },
+        "primaryMetric" : {
+            "score" : 63.805731120441166,
+            "scoreError" : 8.527283008255127,
+            "scoreConfidence" : [
+                55.27844811218604,
+                72.33301412869629
+            ],
+            "scorePercentiles" : {
+                "0.0" : 61.72468382352941,
+                "50.0" : 63.35265625,
+                "90.0" : 67.2913194,
+                "95.0" : 67.2913194,
+                "99.0" : 67.2913194,
+                "99.9" : 67.2913194,
+                "99.99" : 67.2913194,
+                "99.999" : 67.2913194,
+                "99.9999" : 67.2913194,
+                "100.0" : 67.2913194
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    62.21685294117647,
+                    63.35265625,
+                    67.2913194,
+                    61.72468382352941,
+                    64.4431431875
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.ScanBench.sumCount",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "rows" : "2000000",
+            "simd" : "true"
+        },
+        "primaryMetric" : {
+            "score" : 12.146901713634453,
+            "scoreError" : 1.1174630270664303,
+            "scoreConfidence" : [
+                11.029438686568023,
+                13.264364740700882
+            ],
+            "scorePercentiles" : {
+                "0.0" : 11.966624023529413,
+                "50.0" : 12.034602678571428,
+                "90.0" : 12.6628359375,
+                "95.0" : 12.6628359375,
+                "99.0" : 12.6628359375,
+                "99.9" : 12.6628359375,
+                "99.99" : 12.6628359375,
+                "99.999" : 12.6628359375,
+                "99.9999" : 12.6628359375,
+                "100.0" : 12.6628359375
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    12.05289136904762,
+                    12.034602678571428,
+                    12.6628359375,
+                    11.966624023529413,
+                    12.01755455952381
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "io.chronovault.bench.ScanBench.sumCount",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/Users/divyanshgupta/Desktop/ChronoValut/.tools/jdk-21.0.13.1+2/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g",
+            "--enable-preview",
+            "--add-modules=jdk.incubator.vector",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-Dchronovault.native=/Users/divyanshgupta/Desktop/ChronoValut/native/build",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "rows" : "2000000",
+            "simd" : "false"
+        },
+        "primaryMetric" : {
+            "score" : 14.092074546071444,
+            "scoreError" : 2.3386603151199568,
+            "scoreConfidence" : [
+                11.753414230951488,
+                16.4307348611914
+            ],
+            "scorePercentiles" : {
+                "0.0" : 13.44365,
+                "50.0" : 14.105674194444445,
+                "90.0" : 15.048320895522387,
+                "95.0" : 15.048320895522387,
+                "99.0" : 15.048320895522387,
+                "99.9" : 15.048320895522387,
+                "99.99" : 15.048320895522387,
+                "99.999" : 15.048320895522387,
+                "99.9999" : 15.048320895522387,
+                "100.0" : 15.048320895522387
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    14.142027194444445,
+                    13.44365,
+                    15.048320895522387,
+                    13.720700445945946,
+                    14.105674194444445
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+
