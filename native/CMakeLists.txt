@@ -1,4 +1,13 @@
 cmake_minimum_required(VERSION 3.20)
+# Build for the host CPU even when cmake itself runs under Rosetta (Intel Homebrew on Apple
+# silicon): the JVM that loads this library is native arm64, and a mismatched dylib fails to load.
+if(APPLE AND NOT CMAKE_OSX_ARCHITECTURES)
+  execute_process(COMMAND sysctl -n hw.optional.arm64 OUTPUT_VARIABLE CV_HOST_ARM64
+                  OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+  if(CV_HOST_ARM64 STREQUAL "1")
+    set(CMAKE_OSX_ARCHITECTURES arm64 CACHE STRING "target architecture" FORCE)
+  endif()
+endif()
 project(chronovault_native CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

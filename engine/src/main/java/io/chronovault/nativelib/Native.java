@@ -16,14 +16,19 @@ public final class Native {
   private static final MethodHandle BLAKE3;
   private static final MethodHandle LOWER_BOUND;
   private static final boolean AVAILABLE;
+  private static final String LOAD_ERROR;
 
   static {
     MethodHandle s = null;
     MethodHandle b = null;
     MethodHandle lb = null;
     boolean ok = false;
+    String err = null;
     try {
       Path lib = locate();
+      if (lib == null) {
+        err = "lib" + "chronovault not found (set -Dchronovault.native or CHRONOVAULT_NATIVE)";
+      }
       if (lib != null && !"false".equals(System.getProperty("chronovault.native.enabled"))) {
         Linker linker = Linker.nativeLinker();
         SymbolLookup look = SymbolLookup.libraryLookup(lib, Arena.global());
@@ -53,7 +58,9 @@ public final class Native {
       }
     } catch (Throwable t) {
       ok = false;
+      err = t.toString();
     }
+    LOAD_ERROR = err;
     SORT = s;
     BLAKE3 = b;
     LOWER_BOUND = lb;
@@ -85,6 +92,11 @@ public final class Native {
 
   public static boolean available() {
     return AVAILABLE;
+  }
+
+  /** Why the native library is unavailable (null when loaded). */
+  public static String loadError() {
+    return LOAD_ERROR;
   }
 
   /** Stable sort of keys with permutation, both in native memory. */
