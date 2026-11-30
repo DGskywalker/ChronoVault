@@ -79,7 +79,7 @@ public final class Integrity {
   public List<String> snapshotTables() {
     List<String> out = new ArrayList<>();
     for (String n : db.tableNames()) {
-      if (!n.equals(Database.QUALITY_METRICS) && !n.endsWith("__quarantine")) {
+      if (!n.equals(Database.QUALITY_METRICS)) {
         out.add(n);
       }
     }
