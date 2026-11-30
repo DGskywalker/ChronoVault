@@ -13,5 +13,6 @@
 | 9 | Vectorised execution (4096-row batches, SIMD Vector API kernels, aggregates, SAMPLE BY FILL, LATEST ON, window functions) | done | `SqlTest` | |
 | 10 | Joins (ASOF merge + keyed, TOLERANCE, WINDOW JOIN) and finance functions | done | `SqlTest` (merge vs keyed results identical) | |
 | 11 | Planner rules, EXPLAIN, ASM-compiled JIT filters, timeout/cancel | done | `SqlTest` (EXPLAIN shows pruning/symbol_index/JIT/constant folding; JIT == interpreted) | |
+| 12 | Network + CLI (TCP line protocol, HTTP /query JSON+Arrow, /write, /metrics, /health; `bin/chronovault`) | done | `NetTest` (2,500 lines over TCP, Arrow IPC round-trip, Prometheus counters); manual smoke of the shaded jar with `nc` + `curl` | |
 
-Test status after milestone 11: 26 engine tests, 0 failures (`mvn test -pl engine`).
+Test status after milestone 12: 30 engine tests, 0 failures (`mvn test -pl engine`).
