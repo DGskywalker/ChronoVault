@@ -133,8 +133,8 @@ public final class Database implements AutoCloseable {
     }
     Table t = Table.create(dir, n, new Schema(cols), cfg, clock);
     tables.put(n, t);
-    if (extensions.containsKey("cold")) {
-      io.chronovault.cold.ColdTier.of(this).install();
+    if (extensions.get("cold") instanceof io.chronovault.cold.ColdTier ct) {
+      ct.install();
     }
     if (!isSystem(n)) {
       Map<String, Object> f = new LinkedHashMap<>();
@@ -216,7 +216,21 @@ public final class Database implements AutoCloseable {
 
   @SuppressWarnings("unchecked")
   public <T> T extension(String key, java.util.function.Supplier<T> make) {
-    return (T) extensions.computeIfAbsent(key, k -> make.get());
+    // not computeIfAbsent: creating one extension may create tables, which touches others
+    Object v = extensions.get(key);
+    if (v == null) {
+      synchronized (extensions) {
+        v = extensions.get(key);
+        if (v == null) {
+          v = make.get();
+          Object prev = extensions.putIfAbsent(key, v);
+          if (prev != null) {
+            v = prev;
+          }
+        }
+      }
+    }
+    return (T) v;
   }
 
   @Override
