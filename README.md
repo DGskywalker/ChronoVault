@@ -67,19 +67,19 @@ Per-rule precision and recall are in `benchmarks/results/quality_eval_small.json
 
 | Query | chronovault | duckdb | sqlite | pandas | 
 |---|---:|---:|---:|---:|
-| `q1_filter_agg` | 10.09 | 1.23 | 39.39 | 1.77 | 
-| `q2_group_by` | 22.39 | 4.62 | 280.51 | 15.01 | 
-| `q3_ohlc_1m` | 14.37 | 3.62 | 281.15 | 16.67 | 
-| `q4_latest_by_symbol` | 26.95 | 4.70 | 646.12 | 10.86 | 
-| `q5_asof_join` | 126.98 | 92.49 | 577.64 | 77.29 | 
-| `q6_time_range` | 1.70 | 0.92 | 3.47 | 1.51 | 
+| `q1_filter_agg` | 12.88 | 1.38 | 45.23 | 2.11 | 
+| `q2_group_by` | 20.63 | 5.73 | 353.85 | 17.62 | 
+| `q3_ohlc_1m` | 14.95 | 4.14 | 358.48 | 23.45 | 
+| `q4_latest_by_symbol` | 46.35 | 6.04 | 790.51 | 16.35 | 
+| `q5_asof_join` | 151.02 | 115.81 | 694.63 | 93.43 | 
+| `q6_time_range` | 1.82 | 0.84 | 4.23 | 1.53 | 
 
 Every engine's answer was compared with DuckDB's: `q1_filter_agg` agrees, `q2_group_by` agrees, `q3_ohlc_1m` agrees, `q4_latest_by_symbol` agrees, `q5_asof_join` agrees, `q6_time_range` agrees.
 
-Ingest over the TCP line protocol: trades 497,838 rows/s, quotes 932,858 rows/s (single connection, until rows are visible to queries).
+Ingest over the TCP line protocol: trades 412,240 rows/s, quotes 750,995 rows/s (single connection, until rows are visible to queries).
 
 
-Cold tier: evicting a 500,000-row partition to Parquet (30.5 MiB, `file` store) takes 258 ms. The first query that touches it afterwards restores and re-verifies it in 236.7 ms (hot: 1.257 ms).
+Cold tier: evicting a 500,000-row partition to Parquet (30.5 MiB, `file` store) takes 200 ms. The first query that touches it afterwards restores and re-verifies it in 256.0 ms (hot: 1.803 ms).
 
 
 <img src="docs/figures/e2e_latency.png" width="820" alt="End-to-end latency">
@@ -90,15 +90,15 @@ Each row turns one optimisation off and on with everything else fixed. Score ± 
 
 | Workload | Baseline | Optimised | Speedup |
 |---|---|---|---:|
-| Scan sum/min/max, 2M rows | scalar: 14.1 ± 2.34 ms/op | Vector API: 12.1 ± 1.12 ms/op | 1.16x |
-| Filter + count, 2M rows | scalar: 14.8 ± 2 ms/op | Vector API: 13.2 ± 1.49 ms/op | 1.12x |
-| GROUP BY symbol, 2M rows | scalar: 19.4 ± 2.57 ms/op | Vector API: 19.7 ± 0.593 ms/op | 0.98x |
-| SAMPLE BY 1m OHLC, 2M rows | scalar: 63.8 ± 8.53 ms/op | Vector API: 61.4 ± 9.31 ms/op | 1.04x |
-| Compound filter | interpreted: 68.7 ± 7.86 ms/op | ASM JIT: 74.9 ± 32 ms/op | 0.92x |
-| Single-symbol query | full scan: 5.65 ± 0.606 ms/op | symbol index: 0.176 ± 0.0338 ms/op | 32.03x |
-| ASOF JOIN + agg | keyed: 55.7 ± 4.7 ms/op | merge: 48.5 ± 13.7 ms/op | 1.15x |
-| Radix sort 1M keys | Java: 11.9 ± 0.939 ms/op | C++ (FFM): 9.12 ± 1.74 ms/op | 1.30x |
-| BLAKE3 1 MiB | Java: 2,508 ± 648 us/op | C++ (FFM): 1,361 ± 87.7 us/op | 1.84x |
+| Scan sum/min/max, 2M rows | scalar: 12.3 ± 0.538 ms/op | Vector API: 12.8 ± 0.543 ms/op | 0.96x |
+| Filter + count, 2M rows | scalar: 16.4 ± 2.08 ms/op | Vector API: 14.8 ± 3.15 ms/op | 1.11x |
+| GROUP BY symbol, 2M rows | scalar: 20.2 ± 0.633 ms/op | Vector API: 22.4 ± 2.12 ms/op | 0.90x |
+| SAMPLE BY 1m OHLC, 2M rows | scalar: 67.8 ± 4.41 ms/op | Vector API: 65.8 ± 3.11 ms/op | 1.03x |
+| Compound filter | interpreted: 65.4 ± 2.72 ms/op | ASM JIT: 66.1 ± 2.68 ms/op | 0.99x |
+| Single-symbol query | full scan: 5.49 ± 0.173 ms/op | symbol index: 0.191 ± 0.0204 ms/op | 28.72x |
+| ASOF JOIN + agg | keyed: 55.9 ± 2.32 ms/op | merge: 41.9 ± 2.43 ms/op | 1.33x |
+| Radix sort 1M keys | Java: 10.2 ± 0.33 ms/op | C++ (FFM): 7.96 ± 0.582 ms/op | 1.29x |
+| BLAKE3 1 MiB | Java: 2,256 ± 109 us/op | C++ (FFM): 1,174 ± 48.2 us/op | 1.92x |
 
 Not every optimisation wins on every workload; rows below 1.00x are reported as measured.
 

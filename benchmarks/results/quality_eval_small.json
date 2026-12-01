@@ -37,7 +37,7 @@
   },
   "ingest": {
     "slices": 900,
-    "seconds": 14.77473716600798,
+    "seconds": 8.288629333022982,
     "rows": 42802,
     "parse_errors": 0
   },

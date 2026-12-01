@@ -14,7 +14,7 @@
     "memory_gb": 24.0,
     "perf_cores": "4",
     "eff_cores": "6",
-    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "java": "java version \"26\" 2026-03-17",
     "duckdb": "2.0.1",
     "pandas": "3.1.1",
     "sqlite": "3.50.4"
@@ -22,166 +22,166 @@
   "results": {
     "chronovault": {
       "q1_filter_agg": {
-        "median_ms": 10.093,
-        "min_ms": 9.93,
+        "median_ms": 12.877,
+        "min_ms": 12.417,
         "runs": 5,
-        "server_ms": 8.712
+        "server_ms": 12.859
       },
       "q2_group_by": {
-        "median_ms": 22.391,
-        "min_ms": 12.917,
+        "median_ms": 20.63,
+        "min_ms": 18.128,
         "runs": 5,
-        "server_ms": 14.094
+        "server_ms": 17.621
       },
       "q3_ohlc_1m": {
-        "median_ms": 14.372,
-        "min_ms": 12.809,
+        "median_ms": 14.945,
+        "min_ms": 13.486,
         "runs": 5,
-        "server_ms": 5.796
+        "server_ms": 6.82
       },
       "q4_latest_by_symbol": {
-        "median_ms": 26.949,
-        "min_ms": 24.67,
+        "median_ms": 46.355,
+        "min_ms": 33.166,
         "runs": 5,
-        "server_ms": 25.351
+        "server_ms": 33.634
       },
       "q5_asof_join": {
-        "median_ms": 126.985,
-        "min_ms": 121.339,
+        "median_ms": 151.024,
+        "min_ms": 132.948,
         "runs": 5,
-        "server_ms": 119.881
+        "server_ms": 143.67
       },
       "q6_time_range": {
-        "median_ms": 1.695,
-        "min_ms": 1.438,
+        "median_ms": 1.817,
+        "min_ms": 1.534,
         "runs": 5,
-        "server_ms": 0.539
+        "server_ms": 0.639
       },
       "cold_tier": {
         "partition_rows": 500000,
         "parquet_bytes": 32001009,
-        "export_ms": 258,
-        "hot_median_ms": 1.257,
-        "cold_first_query_ms": 236.697,
-        "after_restore_median_ms": 1.296,
+        "export_ms": 200,
+        "hot_median_ms": 1.803,
+        "cold_first_query_ms": 255.979,
+        "after_restore_median_ms": 1.663,
         "store": "file"
       },
       "ingest": {
         "trades": {
           "rows": 1000000,
-          "seconds": 2.009,
-          "rows_per_sec": 497838,
+          "seconds": 2.426,
+          "rows_per_sec": 412240,
           "bytes": 79272854
         },
         "quotes": {
           "rows": 2000000,
-          "seconds": 2.144,
-          "rows_per_sec": 932858,
+          "seconds": 2.663,
+          "rows_per_sec": 750995,
           "bytes": 183472418
         }
       }
     },
     "duckdb": {
-      "load_from_dataframe_s": 0.138,
+      "load_from_dataframe_s": 0.181,
       "threads": 10,
       "q1_filter_agg": {
-        "median_ms": 1.225,
-        "min_ms": 0.76,
+        "median_ms": 1.378,
+        "min_ms": 1.168,
         "runs": 5
       },
       "q2_group_by": {
-        "median_ms": 4.625,
-        "min_ms": 4.43,
+        "median_ms": 5.734,
+        "min_ms": 4.19,
         "runs": 5
       },
       "q3_ohlc_1m": {
-        "median_ms": 3.616,
-        "min_ms": 2.949,
+        "median_ms": 4.14,
+        "min_ms": 3.529,
         "runs": 5
       },
       "q4_latest_by_symbol": {
-        "median_ms": 4.7,
-        "min_ms": 4.17,
+        "median_ms": 6.038,
+        "min_ms": 5.716,
         "runs": 5
       },
       "q5_asof_join": {
-        "median_ms": 92.492,
-        "min_ms": 89.696,
+        "median_ms": 115.807,
+        "min_ms": 110.42,
         "runs": 5
       },
       "q6_time_range": {
-        "median_ms": 0.915,
-        "min_ms": 0.771,
+        "median_ms": 0.841,
+        "min_ms": 0.668,
         "runs": 5
       }
     },
     "sqlite": {
-      "load_and_index_s": 3.028,
+      "load_and_index_s": 3.616,
       "indexes": [
         "trades(ts)",
         "trades(symbol, ts)",
         "quotes(symbol, ts)"
       ],
       "q1_filter_agg": {
-        "median_ms": 39.388,
-        "min_ms": 36.453,
+        "median_ms": 45.232,
+        "min_ms": 44.685,
         "runs": 5
       },
       "q2_group_by": {
-        "median_ms": 280.51,
-        "min_ms": 275.209,
+        "median_ms": 353.851,
+        "min_ms": 320.287,
         "runs": 5
       },
       "q3_ohlc_1m": {
-        "median_ms": 281.149,
-        "min_ms": 277.712,
+        "median_ms": 358.48,
+        "min_ms": 345.052,
         "runs": 5
       },
       "q4_latest_by_symbol": {
-        "median_ms": 646.118,
-        "min_ms": 629.484,
+        "median_ms": 790.51,
+        "min_ms": 769.027,
         "runs": 5
       },
       "q5_asof_join": {
-        "median_ms": 577.644,
-        "min_ms": 577.644,
+        "median_ms": 694.627,
+        "min_ms": 694.627,
         "runs": 1
       },
       "q6_time_range": {
-        "median_ms": 3.472,
-        "min_ms": 3.287,
+        "median_ms": 4.229,
+        "min_ms": 3.994,
         "runs": 5
       }
     },
     "pandas": {
       "q1_filter_agg": {
-        "median_ms": 1.77,
-        "min_ms": 1.705,
+        "median_ms": 2.11,
+        "min_ms": 2.044,
         "runs": 5
       },
       "q2_group_by": {
-        "median_ms": 15.012,
-        "min_ms": 14.765,
+        "median_ms": 17.625,
+        "min_ms": 17.322,
         "runs": 5
       },
       "q3_ohlc_1m": {
-        "median_ms": 16.669,
-        "min_ms": 16.187,
+        "median_ms": 23.445,
+        "min_ms": 21.825,
         "runs": 5
       },
       "q4_latest_by_symbol": {
-        "median_ms": 10.859,
-        "min_ms": 10.589,
+        "median_ms": 16.351,
+        "min_ms": 15.194,
         "runs": 5
       },
       "q5_asof_join": {
-        "median_ms": 77.289,
-        "min_ms": 73.141,
+        "median_ms": 93.434,
+        "min_ms": 90.448,
         "runs": 5
       },
       "q6_time_range": {
-        "median_ms": 1.506,
-        "min_ms": 1.375,
+        "median_ms": 1.528,
+        "min_ms": 1.497,
         "runs": 5
       }
     }
