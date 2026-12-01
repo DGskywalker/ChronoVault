@@ -1,0 +1,122 @@
+ChronoVault SQL session (SYNTHETIC data), run by scripts/collect_output.py against a fresh server
+Generated 2026-12-01T06:56:59+00:00
+
+-- Create a keyed trades table (SYNTHETIC symbols)
+chronovault> CREATE TABLE trades (symbol SYMBOL, trade_id LONG, price DOUBLE, size DOUBLE, side VARCHAR)
+             KEY(symbol, trade_id);
+created table trades
+Time: 18.9 ms
+
+-- Load the day's prints
+chronovault> INSERT INTO trades VALUES ('SYN01', 1, 101.25, 300, 'buy', '2024-03-01T14:30:00Z'), ('SYN01', 2,
+             101.30, 100, 'sell', '2024-03-01T14:30:05Z'), ('SYN01', 3, 101.10, 200, 'buy',
+             '2024-03-01T14:31:10Z'), ('SYN02', 4, 48.02, 500, 'sell', '2024-03-01T14:30:02Z'), ('SYN02', 5,
+             48.90, 50, 'buy', '2024-03-01T14:30:40Z'), ('SYN02', 6, 48.05, 400, 'sell',
+             '2024-03-01T14:31:30Z');
+OK  txn 1  rows 6  known_from 2026-12-01T06:56:59.285829000Z  batch_hash f4a943b7bfdedd36…
+Time: 81.5 ms
+
+-- Freeze what we know right now
+chronovault> CREATE SNAPSHOT before_fix;
+SNAPSHOT before_fix  hash d4bfe8e39c20e73f…  db_root 36b05b004013d99e…  k 1796108219285829000
+Time: 4.4 ms
+
+-- The vendor restates trade 3 ...
+chronovault> INSERT INTO trades CORRECTION VENDOR_RESTATEMENT 'reprinted at prevailing price' VALUES
+             ('SYN01', 3, 101.15, 200, 'buy', '2024-03-01T14:31:10Z');
+OK  txn 2  rows 1  known_from 2026-12-01T06:56:59.396718000Z  batch_hash 5536f0fb9b9774c2…
+Time: 17.0 ms
+
+-- ... and busts trade 5
+chronovault> RETRACT FROM trades KEY ('SYN02', 5) REASON BUSTED_TRADE 'erroneous print';
+OK  txn 3  rows 1  known_from 2026-12-01T06:56:59.415165000Z  batch_hash 16487672ddf9073c…
+Time: 14.8 ms
+
+-- Latest view
+chronovault> SELECT symbol, trade_id, price, size FROM trades ORDER BY trade_id;
+ symbol | trade_id | price  |  size
+--------+----------+--------+-------
+ SYN01  |        1 | 101.25 | 300.0
+ SYN01  |        2 |  101.3 | 100.0
+ SYN01  |        3 | 101.15 | 200.0
+ SYN02  |        4 |  48.02 | 500.0
+ SYN02  |        6 |  48.05 | 400.0
+(5 rows)
+Time: 3.7 ms
+
+-- Exactly what was known before the fix
+chronovault> SELECT symbol, trade_id, price, size FROM trades AS OF KNOWLEDGE
+             '2026-12-01T06:56:59.285829000Z' ORDER BY trade_id;
+ symbol | trade_id | price  |  size
+--------+----------+--------+-------
+ SYN01  |        1 | 101.25 | 300.0
+ SYN01  |        2 |  101.3 | 100.0
+ SYN01  |        3 |  101.1 | 200.0
+ SYN02  |        4 |  48.02 | 500.0
+ SYN02  |        5 |   48.9 |  50.0
+ SYN02  |        6 |  48.05 | 400.0
+(6 rows)
+Time: 0.6 ms
+
+-- Every version of the touched rows
+chronovault> SELECT trade_id, price, known_from, known_to, _op FROM trades VERSIONS BETWEEN 0 AND
+             9223372036854775806 WHERE trade_id IN (3, 5) ORDER BY trade_id, known_from;
+ trade_id | price  |           known_from           |            known_to            | _op
+----------+--------+--------------------------------+--------------------------------+-----
+        3 |  101.1 | 2026-12-01T06:56:59.285829000Z | 2026-12-01T06:56:59.396718000Z |   0
+        3 | 101.15 | 2026-12-01T06:56:59.396718000Z | NULL                           |   0
+        5 |   48.9 | 2026-12-01T06:56:59.285829000Z | 2026-12-01T06:56:59.415165000Z |   0
+        5 |   NULL | 2026-12-01T06:56:59.415165000Z | NULL                           |   1
+(4 rows)
+Time: 4.3 ms
+
+-- Why history changed
+chronovault> SELECT kind, reason_code, note, rows FROM corrections_log;
+    kind    |    reason_code     |              note             | rows
+------------+--------------------+-------------------------------+------
+ CORRECTION | VENDOR_RESTATEMENT | reprinted at prevailing price |    1
+ RETRACTION | BUSTED_TRADE       | erroneous print               |    1
+(2 rows)
+Time: 0.2 ms
+
+-- One-minute bars
+chronovault> SELECT valid_ts, symbol, first(price), max(price), min(price), last(price), sum(size) FROM
+             trades SAMPLE BY 1m ORDER BY valid_ts, symbol;
+            valid_ts            | symbol | first  |  max   |  min   |  last  |  sum 
+--------------------------------+--------+--------+--------+--------+--------+-------
+ 2024-03-01T14:30:00.000000000Z | SYN01  | 101.25 |  101.3 | 101.25 |  101.3 | 400.0
+ 2024-03-01T14:30:00.000000000Z | SYN02  |  48.02 |  48.02 |  48.02 |  48.02 | 500.0
+ 2024-03-01T14:31:00.000000000Z | SYN01  | 101.15 | 101.15 | 101.15 | 101.15 | 200.0
+ 2024-03-01T14:31:00.000000000Z | SYN02  |  48.05 |  48.05 |  48.05 |  48.05 | 400.0
+(4 rows)
+Time: 1.9 ms
+
+-- Query plan
+chronovault> EXPLAIN SELECT avg(price) FROM trades WHERE symbol = 'SYN01' AND valid_ts >=
+             '2024-03-01T14:30:00Z';
+Project [avg]
+  -> HashAggregate keys=[] aggs=[__a0] [SIMD]
+    -> Scan trades cols=[valid_ts, price, symbol] knowledge=latest(K=2026-12-01T06:56:59.415165000Z) valid_ts=[2024-03-01T14:30:00.000000000Z, +inf) symbol_index=symbol ids=[0] partitions=1 scanned/0 pruned
+-- optimiser:
+--   symbol index: symbol = 'SYN01'
+--   partition pruning by valid_ts: valid_ts >= '2024-03-01T14:30:00Z'
+--   projection pushdown: trades reads 3/10 columns
+Time: 1.1 ms
+
+-- Re-hash every partition and check the snapshot's Merkle root
+chronovault> VERIFY SNAPSHOT 'd4bfe8e39c20e73fd23b0c3c6132e3645d2c7a3d0dba3678f561d7ec85c7e602';
+PASS  snapshot before_fix: recomputed hash d4bfe8e39c20e73f… == stored d4bfe8e39c20e73f…
+PASS  trades/2024-03-01: Merkle root 28dd3ccf3563b04b… (expected 28dd3ccf3563b04b…), 0 bad chunks
+Time: 10.3 ms
+
+-- Inclusion proof for one row
+chronovault> PROVE ROW trades ('SYN01', 1);
+proof for trades key ('SYN01', 1): partition 2024-03-01, 11 column chunks, 1+1 Merkle path nodes
+  db_root 84a89d58895743df…  snapshot_hash 325ce96a790f46c8…  (7,189 bytes, saved to session/proof.json)
+Time: 3.4 ms
+
+-- Check it offline with the independent Python verifier (recomputes every BLAKE3 hash)
+>>> chronovault.verify.verify_proof(proof)
+PASS  trades/2024-03-01  11 chunks checked  snapshot_hash 325ce96a790f46c8…
+  row: symbol=SYN01, trade_id=1, price=101.25, size=300.0
+

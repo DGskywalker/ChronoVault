@@ -120,7 +120,7 @@ def backtest(rep: dict):
     for x, v in enumerate(vals):
         ax.text(x, v, f"{v:,.4f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=9, color=INK)
     ax.axhline(0, color=MUTED, linewidth=0.8)
-    style(ax, "Same backtest code, same day: PnL before and after the vendor restated history", "PnL (price units)")
+    style(ax, "Backtest PnL before and after the vendor restated history", "PnL (price units)")
     stamp(fig, f"SYNTHETIC · busted={rep['restatement']['busted']} restated={rep['restatement']['restated']} · bars hash identical: {rep['reproduced_exactly']}")
     fig.tight_layout()
     fig.savefig(OUT / "backtest_reproducibility.png")

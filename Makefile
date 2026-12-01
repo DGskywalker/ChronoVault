@@ -1,13 +1,15 @@
 # ChronoVault build and reproduction pipeline.
 #   make all PROFILE=small    build, test, generate SYNTHETIC data, run every experiment,
 #                             render figures + README + dashboard data from the results
+#   make showcase             build the dashboard, screenshot it, assemble output/, re-render README
+#                             (LOGS="a.log b.log" copies run logs into output/logs)
 PROFILE ?= small
 PY      := .venv/bin/python
 SHELL   := /bin/bash
 ENV     := source scripts/env.sh &&
 
 .PHONY: all build native engine test test-java test-py coverage data quality demo bench bench-e2e bench-jmh \
-        figures readme dashboard-data dashboard deploy-dashboard corpus clean minio
+        figures readme dashboard-data dashboard showcase corpus clean minio
 
 all: build test data quality demo bench figures dashboard-data readme
 
@@ -27,7 +29,7 @@ test-java:
 	$(ENV) mvn -q -pl engine verify
 
 test-py:
-	$(PY) -m pytest -q clients/python/tests datasets/tests --cov=clients/python/chronovault --cov-report=term --cov-fail-under=85
+	$(PY) -m pytest -q clients/python/tests datasets/tests --cov=clients/python/chronovault --cov-report=term --cov-report=json:benchmarks/results/coverage_python.json --cov-fail-under=85
 
 coverage: test-java test-py
 	@echo "Java report: engine/target/site/jacoco/index.html"
@@ -64,8 +66,11 @@ readme:
 dashboard: dashboard-data
 	cd dashboard && npm ci && npm run build
 
-deploy-dashboard: dashboard
-	scripts/deploy_dashboard.sh
+# output/: SQL session, dashboard screenshots (needs a local Chrome/Chromium/Brave/Edge), figures, results
+showcase: dashboard figures
+	$(PY) scripts/capture_dashboard.py
+	$(PY) scripts/collect_output.py $(foreach f,$(wildcard $(LOGS)),--log $(f))
+	$(PY) scripts/render_readme.py
 
 minio:
 	scripts/minio_local.sh

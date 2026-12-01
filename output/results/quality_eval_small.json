@@ -1,0 +1,248 @@
+{
+  "label": "SYNTHETIC",
+  "dataset": {
+    "label": "SYNTHETIC",
+    "generator": "datasets/synthetic.py",
+    "profile": "small",
+    "seed": 7,
+    "symbols": 50,
+    "seconds": 1800,
+    "quotes": 32613,
+    "trades": 10189,
+    "injected": {
+      "crossed": 65,
+      "locked": 65,
+      "non_positive_q": 33,
+      "stale_gap": 40,
+      "off_nbbo": 20,
+      "late_print": 20,
+      "burst_dup": 20,
+      "fat_finger": 10,
+      "non_positive_t": 10,
+      "future_ts": 5
+    },
+    "rates": {
+      "crossed": 0.002,
+      "locked": 0.002,
+      "non_positive_q": 0.001,
+      "non_positive_t": 0.001,
+      "off_nbbo": 0.002,
+      "fat_finger": 0.001,
+      "late_print": 0.002,
+      "burst_dup": 0.002,
+      "future_ts": 0.0005
+    },
+    "stale_gap_symbols": 2,
+    "start_ns": 1709303400000000000
+  },
+  "ingest": {
+    "slices": 900,
+    "seconds": 8.288629333022982,
+    "rows": 42802,
+    "parse_errors": 0
+  },
+  "rules_config": {
+    "syn_quotes": "# Quality rules for SYNTHETIC quotes (datasets/synthetic.py)\nkind: quotes\nrules:\n  crossed_quote: {action: quarantine}\n  locked_quote: {action: accept_flagged}\n  non_positive: {action: quarantine}\n  stale_quote: {max_age: 60s, action: accept_flagged}\n  non_monotonic: {tolerance: 1s, action: accept_flagged}\n  future_ts: {max_ahead: 1d, action: quarantine}\n  price_jump: {enabled: false}\n",
+    "syn_trades": "# Quality rules for SYNTHETIC trades (datasets/synthetic.py)\nkind: trades\nquote_table: syn_quotes\nrules:\n  non_positive: {action: quarantine}\n  trade_outside_nbbo: {bps: 50, action: accept_flagged}\n  price_jump: {window: 64, z: 12, action: accept_flagged}\n  stale_quote: {max_age: 60s, action: accept_flagged}\n  non_monotonic: {tolerance: 1s, action: accept_flagged}\n  future_ts: {max_ahead: 1d, action: quarantine}\n  burst_duplicate: {window: 1ms, action: quarantine}\n"
+  },
+  "machine": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.11.15"
+  },
+  "results": {
+    "syn_quotes": {
+      "rows": 32613,
+      "injected": 166,
+      "injected_detected": 166,
+      "clean_rows": 32447,
+      "clean_flagged": 0,
+      "false_alarm_rate": 0.0,
+      "rules": {
+        "CROSSED": {
+          "positives": 65,
+          "flagged": 65,
+          "tp": 65,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 0,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "LOCKED": {
+          "positives": 65,
+          "flagged": 65,
+          "tp": 65,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 0,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "NON_POSITIVE": {
+          "positives": 33,
+          "flagged": 33,
+          "tp": 33,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 0,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "STALE_QUOTE": {
+          "positives": 3,
+          "flagged": 3,
+          "tp": 3,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 0,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "by_injection": {
+        "crossed": {
+          "detected": 65,
+          "total": 65
+        },
+        "locked": {
+          "detected": 65,
+          "total": 65
+        },
+        "non_positive_q": {
+          "detected": 33,
+          "total": 33
+        },
+        "stale_gap": {
+          "detected": 3,
+          "total": 3
+        }
+      },
+      "accepted_rows": 32515,
+      "quarantined_rows": 98
+    },
+    "syn_trades": {
+      "rows": 10189,
+      "injected": 122,
+      "injected_detected": 120,
+      "clean_rows": 10067,
+      "clean_flagged": 2,
+      "false_alarm_rate": 0.000199,
+      "rules": {
+        "FUTURE_TS": {
+          "positives": 5,
+          "flagged": 5,
+          "tp": 5,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 0,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "NON_MONOTONIC": {
+          "positives": 20,
+          "flagged": 18,
+          "tp": 18,
+          "fn": 2,
+          "fp": 0,
+          "collateral": 0,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 0.9
+        },
+        "NON_POSITIVE": {
+          "positives": 10,
+          "flagged": 10,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 0,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "OUTSIDE_NBBO": {
+          "positives": 30,
+          "flagged": 37,
+          "tp": 30,
+          "fn": 0,
+          "fp": 2,
+          "collateral": 5,
+          "dont_care_flagged": 0,
+          "precision": 0.9375,
+          "recall": 1.0
+        },
+        "PRICE_JUMP": {
+          "positives": 10,
+          "flagged": 18,
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 8,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "STALE_QUOTE": {
+          "positives": 37,
+          "flagged": 42,
+          "tp": 37,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 5,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "BURST_DUP": {
+          "positives": 20,
+          "flagged": 20,
+          "tp": 20,
+          "fn": 0,
+          "fp": 0,
+          "collateral": 0,
+          "dont_care_flagged": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "by_injection": {
+        "burst_dup": {
+          "detected": 20,
+          "total": 20
+        },
+        "fat_finger": {
+          "detected": 10,
+          "total": 10
+        },
+        "future_ts": {
+          "detected": 5,
+          "total": 5
+        },
+        "late_print": {
+          "detected": 18,
+          "total": 20
+        },
+        "non_positive_t": {
+          "detected": 10,
+          "total": 10
+        },
+        "off_nbbo": {
+          "detected": 20,
+          "total": 20
+        },
+        "stale_gap": {
+          "detected": 37,
+          "total": 37
+        }
+      },
+      "accepted_rows": 10154,
+      "quarantined_rows": 35
+    }
+  }
+}

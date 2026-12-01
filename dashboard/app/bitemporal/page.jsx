@@ -29,7 +29,7 @@ export default function Bitemporal() {
       <h2>PnL of the three runs</h2>
       <div className="card">
         <HBars rows={runs.map(([label, r]) => ({ label, value: Math.abs(r.pnl), note: fmt(r.pnl, 4) }))} />
-        <p className="note">Bar length is |PnL|; the label is the signed value.</p>
+        <p className="note">Bar length is the absolute PnL; the label is the signed value.</p>
       </div>
       <div className="scroll card" style={{ marginTop: 12 }}>
         <table className="tbl">

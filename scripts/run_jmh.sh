@@ -11,5 +11,12 @@ JVM="--enable-preview --add-modules=jdk.incubator.vector --enable-native-access=
 java $JVM -jar "$ROOT/benchmarks/jmh/target/benchmarks.jar" "$FILTER" \
   -jvmArgsAppend "$JVM" -f "${JMH_FORKS:-2}" -wi "${JMH_WARMUP:-3}" -i "${JMH_ITER:-5}" -w 1s -r 1s \
   -rf json -rff "$OUT" "$@"
+# JMH records the JVM path and arguments; keep local paths (and the user name in them) out of the results
+"$ROOT/.venv/bin/python" - "$OUT" "$ROOT" "$HOME" <<'PY'
+import sys
+out, root, home = sys.argv[1:]
+text = open(out).read().replace(root, "<repo>").replace(home, "~")
+open(out, "w").write(text)
+PY
 "$ROOT/.venv/bin/python" "$ROOT/benchmarks/machine.py" > "$ROOT/benchmarks/results/machine.json"
 echo "wrote $OUT"

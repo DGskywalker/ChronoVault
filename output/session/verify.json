@@ -1,0 +1,32 @@
+{
+  "snapshot": "before_fix",
+  "hash": "d4bfe8e39c20e73fd23b0c3c6132e3645d2c7a3d0dba3678f561d7ec85c7e602",
+  "recomputed_hash": "d4bfe8e39c20e73fd23b0c3c6132e3645d2c7a3d0dba3678f561d7ec85c7e602",
+  "k": 1796108219285829000,
+  "status": "PASS",
+  "tables": [
+    {
+      "table": "corrections_log",
+      "status": "PASS",
+      "partitions": []
+    },
+    {
+      "table": "trades",
+      "status": "PASS",
+      "partitions": [
+        {
+          "partition": "2024-03-01",
+          "status": "PASS",
+          "expected_root": "28dd3ccf3563b04befc0cd84d66c51e9080d0f6f345de4e35dc4331b11c76db2",
+          "actual_root": "28dd3ccf3563b04befc0cd84d66c51e9080d0f6f345de4e35dc4331b11c76db2",
+          "mismatched_chunks": [],
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "commit_log": {
+    "status": "PASS",
+    "problems": []
+  }
+}

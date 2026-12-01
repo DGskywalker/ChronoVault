@@ -6,7 +6,6 @@ Any number that has no artifact behind it renders as "not measured" instead of b
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -62,6 +61,32 @@ def jmh_table(jmh):
     return out
 
 
+def coverage():
+    out = {}
+    csv = ROOT / "engine" / "target" / "site" / "jacoco" / "jacoco.csv"
+    if csv.exists():
+        missed = covered = 0
+        for line in csv.read_text().splitlines()[1:]:
+            f = line.split(",")
+            missed, covered = missed + int(f[7]), covered + int(f[8])
+        out["java"] = round(100 * covered / (missed + covered), 1)
+    py = load(RES / "coverage_python.json")
+    if py:
+        out["python"] = round(py["totals"]["percent_covered"], 1)
+    return out
+
+
+def ratios(e2e):
+    """ChronoVault time relative to DuckDB and SQLite per query, from the e2e result file."""
+    if not e2e:
+        return None
+    r = e2e["results"]
+    qs = [k for k in r["chronovault"] if k.startswith("q")]
+    vs_duck = [r["chronovault"][q]["median_ms"] / r["duckdb"][q]["median_ms"] for q in qs]
+    vs_sqlite = [r["sqlite"][q]["median_ms"] / r["chronovault"][q]["median_ms"] for q in qs]
+    return {"duck_lo": min(vs_duck), "duck_hi": max(vs_duck), "sqlite_lo": min(vs_sqlite), "sqlite_hi": max(vs_sqlite)}
+
+
 def main() -> None:
     e2e = first("e2e_full.json", "e2e_small.json", "e2e_tiny.json")
     quality = first("quality_eval_full.json", "quality_eval_small.json", "quality_eval_tiny.json")
@@ -73,12 +98,18 @@ def main() -> None:
         "quality": quality,
         "backtest": load(RES / "backtest_demo.json"),
         "diff": diff,
-        "dashboard_url": os.environ.get("CHRONOVAULT_DASHBOARD_URL", ""),
         "figures": sorted(p.name for p in (ROOT / "docs" / "figures").glob("*.png")),
+        "coverage": coverage(),
+        "ratios": ratios(e2e),
+        "shots": [p.name for p in sorted((ROOT / "output" / "dashboard" / "light").glob("*.png"))],
+        "tour": (ROOT / "output" / "dashboard" / "tour.gif").exists(),
+        "session": (ROOT / "output" / "session" / "sql_session_bitemporal.png").exists(),
     }
     env = Environment(loader=FileSystemLoader(ROOT), undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True,
                       keep_trailing_newline=True)
     env.filters["n"] = lambda v: f"{v:,}"
+    env.filters["title"] = lambda name: Path(name).stem[3:].replace("-", " ").capitalize()
+    env.filters["shield"] = lambda v: str(v).replace("-", "--").replace("_", "__").replace(" ", "%20").replace("/", "%2F")
     (ROOT / "README.md").write_text(env.get_template("README.md.j2").render(**ctx))
     print("rendered README.md (e2e=%s quality=%s jmh=%d rows diff=%s)" % (
         e2e and e2e["profile"], quality and quality["dataset"]["profile"], len(ctx["jmh"]), bool(diff)))

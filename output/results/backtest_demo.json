@@ -1,0 +1,89 @@
+{
+  "label": "SYNTHETIC",
+  "dataset": {
+    "profile": "small",
+    "seed": 7,
+    "symbols": 50,
+    "trades": 10189
+  },
+  "snapshot": {
+    "name": "before_restatement",
+    "k": 1796064444048386000,
+    "hash": "be66b534f942cfe21c530036f865b34dfcf60efe50024101bef558dd9a290c72",
+    "verify_status": "PASS"
+  },
+  "restatement": {
+    "busted": 40,
+    "restated": 20,
+    "corrections_log": [
+      [
+        "RETRACTION",
+        "BUSTED_TRADE",
+        40
+      ],
+      [
+        "CORRECTION",
+        "VENDOR_RESTATEMENT",
+        20
+      ]
+    ]
+  },
+  "backtest_original": {
+    "bars": 1474,
+    "pnl": -113.7264,
+    "position_changes": 749,
+    "bars_sha256": "7cd11b67e0581c6252986f8dbd32969772c9ca0e8103a10b4a51aec9373b941a"
+  },
+  "backtest_latest_after_restatement": {
+    "bars": 1474,
+    "pnl": -6.31,
+    "position_changes": 745,
+    "bars_sha256": "567834040a8655c46dcdb88c1182987749a82b8d8eef1012f62727841a5f8b09"
+  },
+  "backtest_as_of_original_knowledge": {
+    "bars": 1474,
+    "pnl": -113.7264,
+    "position_changes": 749,
+    "bars_sha256": "7cd11b67e0581c6252986f8dbd32969772c9ca0e8103a10b4a51aec9373b941a"
+  },
+  "reproduced_exactly": true,
+  "history_changed": true,
+  "sample_row": {
+    "key": [
+      "SYN0005",
+      4988
+    ],
+    "versions": [
+      [
+        4988,
+        51.2735,
+        "2026-11-30T18:47:24.048386000Z",
+        "2026-11-30T18:47:24.469983000Z",
+        0
+      ],
+      [
+        4988,
+        50.64,
+        "2026-11-30T18:47:24.469983000Z",
+        null,
+        0
+      ]
+    ],
+    "proof_at_k1": {
+      "status": "PASS",
+      "values": {
+        "symbol": "SYN0005",
+        "trade_id": 4988,
+        "price": 51.2735,
+        "size": 200.0,
+        "side": "sell",
+        "row_id": 4988,
+        "valid_ts": 1709304285285580131,
+        "known_from": 1796064444048386000,
+        "_seq": 4987,
+        "_op": 0,
+        "_quality": 0
+      }
+    }
+  }
+}

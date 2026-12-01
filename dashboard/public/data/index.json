@@ -1,7 +1,8 @@
 {
- "generated_at": "2026-12-01T03:42:03+00:00",
+ "generated_at": "2026-12-01T06:57:34+00:00",
  "files": [
   "backtest_demo.json",
+  "coverage_python.json",
   "e2e_small.json",
   "jmh.json",
   "machine.json",
