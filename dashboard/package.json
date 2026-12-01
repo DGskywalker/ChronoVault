@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out"
+    "start": "python3 -m http.server 4321 --directory out"
   },
   "dependencies": {
     "next": "14.2.35",
